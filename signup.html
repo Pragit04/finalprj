@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="auth-box">
+    <h2>Instagram</h2>
+    <form method="POST">
+        <input name="username" placeholder="Username" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button>Sign up</button>
+    </form>
+    <p><a href="/">Login</a></p>
+</div>
+
+{% endblock %}

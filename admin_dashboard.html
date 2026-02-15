@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Admin Dashboard</h2>
+
+<h3>Toxic Comments</h3>
+
+{% for comment in toxic_comments %}
+<div class="card">
+    <p><b>User:</b> {{ comment.username }}</p>
+    <p><b>Post:</b> {{ comment.caption }}</p>
+    <p style="color:red;"><b>Comment:</b> {{ comment.text }}</p>
+    <a href="/delete/{{ comment.id }}">Delete</a>
+</div>
+{% endfor %}
+
+<hr>
+
+<h3>Post Analysis (Pie Charts)</h3>
+
+{% for post in stats %}
+<div class="card">
+    <h4>{{ post.username }} - {{ post.caption }}</h4>
+    <canvas id="chart{{ post.id }}" width="300" height="300"></canvas>
+
+    <script>
+    new Chart(document.getElementById("chart{{ post.id }}"), {
+        type: 'pie',
+        data: {
+            labels: ["Toxic", "Positive"],
+            datasets: [{
+                data: [{{ post.toxic_count or 0 }}, {{ post.positive_count or 0 }}]
+            }]
+        }
+    });
+    </script>
+</div>
+{% endfor %}
+
+</body>
+</html>

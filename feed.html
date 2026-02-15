@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feed</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <h2>Instagram</h2>
+
+        <a href="/feed">Home</a>
+        <a href="/create">Create Post</a>
+        <a href="/profile/{{ session['user']['username'] }}">Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <!-- CENTER FEED -->
+    <div class="feed-container">
+
+        {% for post in posts %}
+        <div class="post-card">
+
+            <div class="post-header">
+                <a href="/profile/{{ post.username }}" style="text-decoration:none;color:black;">
+                    {{ post.username }}
+                </a>
+            </div>
+
+            {% if post.media %}
+            <img src="{{ url_for('static', filename='uploads/' + post.media) }}" class="post-img">
+            {% endif %}
+
+            <div class="post-body">
+                <p>{{ post.caption }}</p>
+
+                <a href="/like/{{ post.id }}">❤️ {{ post.likes }}</a>
+
+                <hr>
+
+                <!-- COMMENTS -->
+                {% for comment in comments %}
+                    {% if comment.post_id == post.id %}
+                        <p>
+                            <b>{{ comment.username }}</b>
+                            {{ comment.text }}
+                        </p>
+                    {% endif %}
+                {% endfor %}
+
+                <!-- ADD COMMENT -->
+                <form method="POST">
+                    <input type="hidden" name="post_id" value="{{ post.id }}">
+                    <input type="text" name="comment"
+                           class="comment-input"
+                           placeholder="Add a comment..."
+                           required>
+                    <button type="submit">Post</button>
+                </form>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

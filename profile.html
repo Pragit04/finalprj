@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ user.username }}'s Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fafafa;
+        }
+
+        .profile-header {
+            width: 900px;
+            margin: 30px auto;
+            text-align: center;
+        }
+
+        .stats {
+            margin-top: 10px;
+        }
+
+        .grid {
+            width: 900px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .follow-btn {
+            padding: 5px 15px;
+            border: none;
+            background: #3897f0;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-header">
+    <h2>{{ user.username }}</h2>
+
+    <div class="stats">
+        <b>{{ posts|length }}</b> Posts |
+        <b>{{ followers }}</b> Followers |
+        <b>{{ following }}</b> Following
+    </div>
+
+    {% if session["user"]["username"] != user.username %}
+        {% if not is_following %}
+            <form method="POST">
+                <button class="follow-btn">Follow</button>
+            </form>
+        {% else %}
+            <p>Following</p>
+        {% endif %}
+    {% endif %}
+
+    <br>
+    <a href="/feed">Back to Feed</a>
+</div>
+
+<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px;">
+    {% for post in posts %}
+        {% if post.media %}
+        <img src="{{ url_for('static', filename='uploads/' + post.media) }}"
+             style="width:100%; height:250px; object-fit:cover;">
+        {% endif %}
+    {% endfor %}
+</div>
+
+
+</body>
+</html>

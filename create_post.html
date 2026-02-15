@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container">
+    <h2>Create Post</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <textarea name="caption" placeholder="Caption..." required></textarea>
+        <input type="file" name="media">
+        <button>Post</button>
+    </form>
+</div>
+
+{% endblock %}
